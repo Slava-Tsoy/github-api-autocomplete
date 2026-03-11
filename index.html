@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Github API Autocomplete</title>
+	<link rel="stylesheet" href="css/style.css">
+	<script src="js/main.js" defer></script>
+</head>
+<body>
+	<div class="wrapper">
+		<div class="search-form">
+			<form action="#">
+				<div class="label">
+					<input type="text" name="search-input" class="textfield" placeholder="Search Repository">
+					<div class="autocomplete">
+						<div class="autocomplete__item">Redux</div>
+						<div class="autocomplete__item">Redux-thunk</div>
+						<div class="autocomplete__item">Redux-actions</div>
+						<div class="autocomplete__item">React-redux</div>
+						<div class="autocomplete__item">Redux-saga</div>
+					</div>
+				</div>
+			</form>
+		</div>
+		<div class="search-results">
+			<div class="result-card">
+				<div class="result-card-description">
+					<div class="result-card-state">
+						<div class="result-card-state__key">Name:</div>
+						<div class="result-card-state__value">react</div>
+					</div>
+					<div class="result-card-state">
+						<div class="result-card-state__key">Owner:</div>
+						<div class="result-card-state__value">facebook</div>
+					</div>
+					<div class="result-card-state">
+						<div class="result-card-state__key">Stars:</div>
+						<div class="result-card-state__value">145231</div>
+					</div>
+				</div>
+				<div class="result-card__delete"></div>
+			</div>
+			<div class="result-card">
+				<div class="result-card-description">
+					<div class="result-card-state">
+						<div class="result-card-state__key">Name:</div>
+						<div class="result-card-state__value">angular</div>
+					</div>
+					<div class="result-card-state">
+						<div class="result-card-state__key">Owner:</div>
+						<div class="result-card-state__value">angular</div>
+					</div>
+					<div class="result-card-state">
+						<div class="result-card-state__key">Stars:</div>
+						<div class="result-card-state__value">59457</div>
+					</div>
+				</div>
+				<div class="result-card__delete"></div>
+			</div>
+			<div class="result-card">
+				<div class="result-card-description">
+					<div class="result-card-state">
+						<div class="result-card-state__key">Name:</div>
+						<div class="result-card-state__value">vue</div>
+					</div>
+					<div class="result-card-state">
+						<div class="result-card-state__key">Owner:</div>
+						<div class="result-card-state__value">vuejs</div>
+					</div>
+					<div class="result-card-state">
+						<div class="result-card-state__key">Stars:</div>
+						<div class="result-card-state__value">160897</div>
+					</div>
+				</div>
+				<div class="result-card__delete"></div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
