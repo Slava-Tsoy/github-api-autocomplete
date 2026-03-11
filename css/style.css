@@ -55,6 +55,13 @@ legend {
   display: block;
 }
 
+/* Lists */
+ul, ol, dl, dt, dd {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   background-color: #C4C4C4;
   font-family: "Roboto", sans-serif;
@@ -85,24 +92,22 @@ body {
 
 /* Autocomplete */
 .autocomplete {
-  background-color: #E3E3E3;
   font-size: 30px;
   position: absolute;
   top: 100%;
   right: 0;
   left: 0;
 }
-.autocomplete__item {
+.autocomplete ul {
+  border: 1px solid #000000;
+}
+.autocomplete ul li {
+  border: 1px solid #000000;
+  background-color: #E3E3E3;
   padding: 2px 10px;
-  border-style: solid;
-  border-width: 0 2px 2px;
-  border-color: #000000;
   cursor: pointer;
 }
-.autocomplete__item:first-child {
-  border-top: 2px solid #000000;
-}
-.autocomplete__item:hover, .autocomplete__item--active {
+.autocomplete ul li:hover, .autocomplete ul li.active {
   background-color: #65CDF9;
 }
 
@@ -111,38 +116,33 @@ body {
   font-size: 24px;
 }
 
-.result-card {
+.result-list {
+  border: 1px solid #000000;
+}
+
+.card {
   background-color: #E27BEB;
+  border: 1px solid #000000;
   padding: 8px 32px 8px 16px;
   display: flex;
   align-items: center;
   gap: 16px;
-  border-style: solid;
-  border-width: 0 2px 2px;
-  border-color: #000000;
 }
-.result-card:first-child {
-  border-top: 2px solid #000000;
-}
-.result-card-description {
-  width: 100%;
-}
-.result-card-state {
-  display: flex;
-}
-.result-card-state__key {
-  padding-right: 6px;
-}
-.result-card-state__value {
-  width: 100%;
-}
-.result-card__delete {
+.card__delete {
   background: url(../img/close.svg) 50% 50% no-repeat;
   background-size: contain;
   width: 42px;
   min-width: 42px;
   height: 42px;
   cursor: pointer;
+}
+.card__description {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+.card__description dt {
+  margin-right: 6px;
 }
 
 /*# sourceMappingURL=style.css.map */

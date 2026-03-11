@@ -49,3 +49,10 @@ label {
 legend {
 	display: block;
 }
+
+/* Lists */
+ul, ol, dl, dt, dd {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
