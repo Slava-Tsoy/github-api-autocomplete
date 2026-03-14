@@ -61,13 +61,10 @@ body {
 	font-size: 24px;
 }
 
-.result-list {
-	border: 1px solid #000000;
-}
-
 .card {
 	background-color: #E27BEB;
 	border: 1px solid #000000;
+	outline: 1px solid #000000;
 	padding: 8px 32px 8px 16px;
 	display: flex;
 	align-items: center;

@@ -10,57 +10,15 @@
 <body>
 	<div class="wrapper">
 		<div class="search-form">
-			<form action="#">
+			<form action="#" id="search-form" data-uri="https://api.github.com/search/repositories?q=" data-per_page="5">
 				<div class="label">
-					<input type="text" id="search-input" name="search-input" class="textfield" placeholder="Search Repository">
-					<!-- <div class="autocomplete">
-						<ul>
-							<li>Redux</li>
-							<li>Redux-thunk</li>
-							<li>Redux-actions</li>
-							<li>React-redux</li>
-							<li>Redux-saga</li>
-						</ul>
-					</div> -->
+					<input type="search" id="search-input" name="search-input" class="textfield" placeholder="Search Repository" autocomplete="off">
+					<div id="autocomplete" class="autocomplete"></div>
 				</div>
 			</form>
 		</div>
 		<div class="search-results">
-			<!-- <div class="result-list">
-				<div class="card">
-					<dl class="card__description">
-						<dt>Name:</dt>
-						<dd>react</dd>
-						<dt>Owner:</dt>
-						<dd>facebook</dd>
-						<dt>Stars:</dt>
-						<dd>145231</dd>
-					</dl>
-					<div class="card__delete"></div>
-				</div>
-				<div class="card">
-					<dl class="card__description">
-						<dt>Name:</dt>
-						<dd>angular</dd>
-						<dt>Owner:</dt>
-						<dd>angular</dd>
-						<dt>Stars:</dt>
-						<dd>59457</dd>
-					</dl>
-					<div class="card__delete"></div>
-				</div>
-				<div class="card">
-					<dl class="card__description">
-						<dt>Name:</dt>
-						<dd>vue</dd>
-						<dt>Owner:</dt>
-						<dd>vuejs</dd>
-						<dt>Stars:</dt>
-						<dd>160897</dd>
-					</dl>
-					<div class="card__delete"></div>
-				</div>
-			</div> -->
+			<div id="result-list" class="result-list"></div>
 		</div>
 	</div>
 </body>
