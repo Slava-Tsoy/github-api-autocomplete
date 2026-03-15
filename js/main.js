@@ -20,10 +20,8 @@
 	searchForm.addEventListener('submit', (event) => event.preventDefault());
 
 	function search() {
-		let url = `${api.uri}name:${this.value}&per_page=${api.per_page}`;
-
 		try {
-			fetch(url).then((response) => {
+			fetch(`${api.uri}name:${this.value}&per_page=${api.per_page}`).then((response) => {
 				return response.json();
 			}).then((data) => {
 				showAutocomplete(data.items);
@@ -88,5 +86,5 @@
 		selector.remove();
 	}
 
-	searchInput.addEventListener('keyup', debounce(search, 300));
+	searchInput.addEventListener('keyup', debounce(search, 400));
 })();
