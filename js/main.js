@@ -19,6 +19,34 @@
 
 	searchForm.addEventListener('submit', (event) => event.preventDefault());
 
+	let savedRepos = !localStorage.hasOwnProperty('savedRepos') ? [] : JSON.parse(localStorage.savedRepos);
+	
+	if (savedRepos.length > 0) {
+		for (let item of savedRepos) {
+			addFromLocalStorage(item);
+		}
+	}
+
+	function addFromLocalStorage(repo) {
+		let card = document.createElement('div');
+
+		card.className = 'card';
+		card.innerHTML = `
+			<dl class="card__description">
+				<dt>Name:</dt>
+				<dd>${repo.name}</dd>
+				<dt>Owner:</dt>
+				<dd>${repo.owner}</dd>
+				<dt>Stars:</dt>
+				<dd>${repo.stars}</dd>
+			</dl>
+			<div class="card__delete"></div>
+		`;
+		card.querySelector('.card__delete').onclick = () => removeRepository(card, repo);
+
+		resultList.appendChild(card);
+	}
+
 	function search() {
 		try {
 			fetch(`${api.uri}name:${this.value}&per_page=${api.per_page}`).then((response) => {
@@ -41,26 +69,26 @@
 		ul = autocomplete.appendChild(ul);
 
 		for (let item of items) {
+			let repo = {
+				name: item.name,
+				owner: item.owner.login,
+				stars: item.stargazers_count
+			};
 			let li = document.createElement('li');
-			li.textContent = item.name;
-			li.addEventListener('click', () => addRepository(item));
+			li.textContent = repo.name;
+			li.addEventListener('click', () => addRepository(repo));
 			ul.appendChild(li);
 		}
 
-		if (searchInput.value === '') clearAutocomplete();
+		if (!searchInput.value) clearAutocomplete();
 	}
 
 	function clearAutocomplete() {
 		autocomplete.innerHTML = '';
 	}
 
-	function addRepository(obj) {
+	function addRepository(repo) {
 		let card = document.createElement('div');
-		let repo = {
-			name: obj.name,
-			owner: obj.owner.login,
-			stars: obj.stargazers_count
-		};
 
 		card.className = 'card';
 		card.innerHTML = `
@@ -74,16 +102,22 @@
 			</dl>
 			<div class="card__delete"></div>
 		`;
-		card.querySelector('.card__delete').onclick = () => removeRepository(card);
+		card.querySelector('.card__delete').onclick = () => removeRepository(card, repo);
 
 		resultList.appendChild(card);
 		searchInput.value = '';
+		
+		savedRepos.push(repo);
+		localStorage.setItem('savedRepos', JSON.stringify(savedRepos));
 
 		clearAutocomplete();
 	}
 
-	function removeRepository(selector) {
-		selector.remove();
+	function removeRepository(card, repo) {
+		let list = JSON.parse(localStorage.savedRepos);
+		list = list.filter(item => item.name !== repo.name);
+		localStorage.setItem('savedRepos', JSON.stringify(list));
+		card.remove();
 	}
 
 	searchInput.addEventListener('input', debounce(search, 300));
