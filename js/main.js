@@ -86,5 +86,5 @@
 		selector.remove();
 	}
 
-	searchInput.addEventListener('keyup', debounce(search, 400));
+	searchInput.addEventListener('input', debounce(search, 300));
 })();
